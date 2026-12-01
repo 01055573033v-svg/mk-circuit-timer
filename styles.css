@@ -97,3 +97,12 @@ form label { display: block; margin-block: .6rem; font-weight: 700; }
 input, select, textarea { font-size: max(16px, 1em); }
 .row input.big { font-size: max(16px, 1.6rem); }
 html, button, input, select, textarea, a, label { touch-action: manipulation; }
+
+/* 12-01 화면 켜짐 표시 · 전체화면 */
+#device-status.awake { color: #7CFC9A; }
+.fs-button { flex: none; min-height: 44px; padding: .55rem .9rem; font-size: clamp(.8rem, 3.6vw, 1rem); }
+body.fs { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+body.fs header { display: none; }
+body.fs header, body.fs main, body.fs nav { max-width: none; }
+body.fs nav { padding-top: .2rem; padding-bottom: max(.3rem, env(safe-area-inset-bottom)); }
+@media (display-mode: standalone), (display-mode: fullscreen) { header { display: none; } }

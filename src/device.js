@@ -61,3 +61,30 @@ export async function keepScreenOn(on) {
 }
 document.addEventListener('visibilitychange', () => { if (wanted && document.visibilityState === 'visible') keepScreenOn(true); });
 export function screenLockHeld() { return !!lock; }
+
+/**
+ * Keep the screen on for as long as the app is open (not only while a timer runs).
+ * Some browsers (Safari) only grant the lock after a tap, and some drop it silently,
+ * so it is retaken on every tap/key and checked every few seconds.
+ */
+export function keepScreenOnWhileOpen(onChange = () => {}) {
+  const retake = () => { if (!lock) keepScreenOn(true).then(onChange); };
+  keepScreenOn(true).then(onChange);
+  for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, retake, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => setTimeout(retake, 300));
+  setInterval(retake, 5000);
+}
+
+/* ---------- full screen ---------- */
+const root = () => document.documentElement;
+export function fullscreenSupported() {
+  return !!(root().requestFullscreen || root().webkitRequestFullscreen);
+}
+export function inFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+export async function toggleFullscreen() {
+  try {
+    if (inFullscreen()) await (document.exitFullscreen?.() ?? document.webkitExitFullscreen?.());
+    else await (root().requestFullscreen?.({ navigationUI: 'hide' }) ?? root().webkitRequestFullscreen?.());
+  } catch { /* refused: stay as is */ }
+  return inFullscreen();
+}

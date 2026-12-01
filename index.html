@@ -8,9 +8,9 @@
   <title>백만킬로 서킷 타이머</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=20261126-2130">
+  <link rel="stylesheet" href="./styles.css?v=20261201-1930">
   <script type="module" src="./src/router.js"></script>
-  <script type="module" src="./src/timer-view.js?v=20261126-2130"></script>
+  <script type="module" src="./src/timer-view.js?v=20261201-1930"></script>
 </head>
 <body>
   <header><h1>백만킬로 서킷 타이머</h1></header>
@@ -18,7 +18,7 @@
     <section data-panel="timer" aria-labelledby="timer-title">
       <h2 id="timer-title" class="sr-only">타이머</h2>
       <div id="timer-active">
-        <div class="topbar"><select id="preset-picker" aria-label="프리셋 고르기"></select><a class="edit-link" href="#presets">편집</a></div>
+        <div class="topbar"><select id="preset-picker" aria-label="프리셋 고르기"></select><a class="edit-link" href="#presets">편집</a><button id="fullscreen" type="button" class="fs-button" aria-pressed="false">전체화면</button></div>
         <p id="preset-name" class="note line"></p>
         <div class="stats"><span>사이클 <strong id="sets-left">2</strong></span><span id="laps-box">바퀴 <strong id="laps-left">2</strong></span><span>라운드 <strong id="station">—/7</strong></span><span>전체 <strong id="total-time">23:05</strong></span></div>
         <div id="phase" class="phase prep"><p id="phase-label">준비</p><div id="segment-time" class="countdown" aria-label="현재 구간 남은 시간">00:05</div></div>

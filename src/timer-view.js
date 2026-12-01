@@ -1,7 +1,7 @@
 import { generateSegments, calculateTotalSeconds } from './segments.js';
 import { createEngine } from './engine.js';
 import { cueBetween, nextPreview } from './cues.js';
-import { unlockAudio, playCue, keepScreenOn, wakeLockSupported, screenLockHeld } from './device.js';
+import { unlockAudio, playCue, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js';
 import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected } from './store.js';
 
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -33,7 +33,6 @@ function reset() {
   segments = generateSegments(preset);
   engine = createEngine(segments, clock);
   last = engine.snapshot();
-  keepScreenOn(false);
   fillPicker();
   render();
 }
@@ -43,9 +42,11 @@ function fillPicker() {
   find('preset-name').textContent = summary(preset);
 }
 function describeDevice() {
-  const screen = !wakeLockSupported() ? '화면 꺼짐 방지 미지원 · 폰 자동 잠금을 꺼 주세요'
-    : screenLockHeld() ? '화면 꺼짐 방지 켜짐' : '시작하면 화면 꺼짐 방지가 켜집니다';
-  find('device-status').textContent = `${screen} · 아이폰은 무음 스위치를 끄고 소리를 키워 주세요`;
+  const screen = !wakeLockSupported() ? '화면 켜짐 유지 미지원 · 기기 자동 잠금을 「안 함」으로 바꿔 주세요'
+    : screenLockHeld() ? '● 화면 켜짐 유지 중' : '화면을 한 번 누르면 화면 켜짐 유지가 켜집니다';
+  const status = find('device-status');
+  status.classList.toggle('awake', wakeLockSupported() && screenLockHeld());
+  status.textContent = `${screen} · 아이폰은 무음 스위치를 끄고 소리를 키워 주세요`;
 }
 function render() {
   const s = engine.snapshot();
@@ -56,7 +57,7 @@ function render() {
   find('timer-result').hidden = !done;
   find('preset-picker').disabled = s.state !== 'idle';
   describeDevice();
-  if (done) { find('result-time').textContent = format(s.elapsedMs); keepScreenOn(false); return; }
+  if (done) { find('result-time').textContent = format(s.elapsedMs); return; }
   const { kind, stationIndex, lapIndex, setIndex } = s.segment;
   let laps = lapIndex ? preset.laps - lapIndex + 1 : preset.laps;
   let sets = setIndex ? preset.sets - setIndex + 1 : preset.sets;
@@ -192,6 +193,22 @@ find('pause').addEventListener('click', () => {
 find('skip').addEventListener('click', () => { engine.skip(); render(); });
 find('reset').addEventListener('click', () => { if (confirmReset()) reset(); });
 find('again').addEventListener('click', reset);
+function describeFullscreen() {
+  const on = inFullscreen();
+  document.body.classList.toggle('fs', on);
+  find('fullscreen').textContent = on ? '전체화면 끝' : '전체화면';
+  find('fullscreen').setAttribute('aria-pressed', String(on));
+}
+find('fullscreen').addEventListener('click', async () => {
+  if (!fullscreenSupported()) {
+    find('device-status').textContent = '이 기기 브라우저는 전체화면 단추를 지원하지 않습니다 · 공유 → 「홈 화면에 추가」로 열면 상단바 없이 보입니다';
+    return;
+  }
+  await toggleFullscreen();
+  describeFullscreen();
+});
+for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, describeFullscreen);
+keepScreenOnWhileOpen(describeDevice);
 buildForm();
 renderList();
 fillPicker();
