@@ -38,6 +38,11 @@ export const BUILTINS = Object.freeze([
   Object.freeze({ id: 'builtin-hs-4020-3x2', builtin: true, ...NEW_PRESET, laps: 3, sets: 2, setRest: 600, name: '고등부 40/20 · 7종목 × 3바퀴 × 2세트(세트 사이 10분)' }),
   Object.freeze({ id: 'builtin-winter-2', builtin: true, ...BUILTIN_PRESETS[1], name: '동계 30/15 · 7종목 × 2바퀴 × 2세트(중등)' }),
   Object.freeze({ id: 'builtin-winter-3', builtin: true, ...BUILTIN_PRESETS[1], sets: 3, name: '동계 30/15 · 7종목 × 2바퀴 × 3세트(고등)' }),
+  // 12-02 연구 채팅 초안(목요일 점프 통일안 · 치앙마이 전지 루틴) — 코치 확인 전까지 배포하지 않는다.
+  Object.freeze({ id: 'builtin-jump-2040', builtin: true, ...NEW_PRESET, stations: 5, sets: 3, work: 20, rest: 40, lapRest: 40, setRest: 120, name: '점프 20/40 · 5종목 × 3사이클(중등·고E는 2사이클 뒤 나감)' }),
+  Object.freeze({ id: 'builtin-ankle-hip-3', builtin: true, ...NEW_PRESET, stations: 4, sets: 1, work: 40, rest: 0, lapRest: 0, setRest: 0, name: '발목·골반 준비 3분 · 40초 × 4' }),
+  Object.freeze({ id: 'builtin-camp-a', builtin: true, ...NEW_PRESET, stations: 8, sets: 1, work: 40, rest: 20, lapRest: 20, setRest: 0, name: '전지 A 발목·골반 · 40/20 × 8' }),
+  Object.freeze({ id: 'builtin-camp-c', builtin: true, ...NEW_PRESET, stations: 7, sets: 2, work: 40, rest: 20, lapRest: 20, setRest: 60, cooldown: 180, name: '전지 C 맨몸 · 40/20 · 7종목 × 2사이클' }),
 ]);
 
 /** Build a preset from form values (strings or numbers). Throws with a Korean message when invalid. */

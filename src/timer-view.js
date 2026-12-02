@@ -2,7 +2,7 @@ import { generateSegments, calculateTotalSeconds } from './segments.js';
 import { createEngine } from './engine.js';
 import { cueBetween, nextPreview } from './cues.js';
 import { unlockAudio, playCue, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261201-1930';
-import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected } from './store.js';
+import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected } from './store.js?v=20261202-presets';
 
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const memory = new Map();
