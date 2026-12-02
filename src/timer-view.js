@@ -1,8 +1,8 @@
-import { generateSegments, calculateTotalSeconds } from './segments.js';
+import { generateSegments, calculateTotalSeconds } from './segments.js?v=20261202-terms';
 import { createEngine } from './engine.js';
-import { cueBetween, nextPreview } from './cues.js?v=20261202-count5';
-import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261202-count5';
-import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected, loadSoundOn, saveSoundOn } from './store.js?v=20261202-count5';
+import { cueBetween, nextPreview } from './cues.js?v=20261202-terms';
+import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261202-terms';
+import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected, loadSoundOn, saveSoundOn } from './store.js?v=20261202-terms';
 
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const memory = new Map();
@@ -14,13 +14,13 @@ let segments = generateSegments(preset);
 let engine = createEngine(segments, clock);
 let last = engine.snapshot();
 let editingId = null;
-const labels = { prep: '준비', work: '운동', rest: '휴식', lapRest: '바퀴 사이 휴식', setRest: '사이클 사이 휴식', cooldown: '쿨 다운' };
+const labels = { prep: '준비', work: '운동', rest: '휴식', lapRest: '라운드 사이 휴식', setRest: '세트 사이 휴식', cooldown: '쿨 다운' };
 const find = id => document.getElementById(id);
 const format = ms => {
   const seconds = Math.ceil(ms / 1000);
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 };
-const summary = p => `준비 ${formatTime(p.prep)} · 운동 ${formatTime(p.work)} · 휴식 ${formatTime(p.rest)} · ${p.stations}라운드${p.laps > 1 ? ` × ${p.laps}바퀴` : ''} × ${p.sets}사이클 · 사이클 사이 ${formatTime(p.setRest)} · 쿨 다운 ${formatTime(p.cooldown)} · 총 ${format(calculateTotalSeconds(p) * 1000)}`;
+const summary = p => `준비 ${formatTime(p.prep)} · 운동 ${formatTime(p.work)} · 휴식 ${formatTime(p.rest)} · ${p.stations}종목${p.laps > 1 ? ` × ${p.laps}라운드` : ''} × ${p.sets}세트 · 세트 사이 ${formatTime(p.setRest)} · 쿨 다운 ${formatTime(p.cooldown)} · 총 ${format(calculateTotalSeconds(p) * 1000)}`;
 
 /* ---------- timer ---------- */
 function select(id) {
@@ -98,7 +98,7 @@ function renderList() {
     const title = document.createElement('p'); title.className = 'preset-title'; title.textContent = item.name;
     const detail = document.createElement('p'); detail.className = 'note'; detail.textContent = summary(item);
     const actions = document.createElement('div'); actions.className = 'controls';
-    const use = document.createElement('button'); use.type = 'button'; use.textContent = '이걸로 타이머';
+    const use = document.createElement('button'); use.type = 'button'; use.textContent = '이 타이머 쓰기';
     use.addEventListener('click', () => { select(item.id); location.hash = '#timer'; });
     const edit = document.createElement('button'); edit.type = 'button'; edit.textContent = item.builtin ? '복사해서 수정' : '수정';
     edit.addEventListener('click', () => openForm(item, item.builtin ? null : item.id));
@@ -124,7 +124,7 @@ function openForm(source, id) {
   form.hidden = false;
   form.elements.name.value = id || source === NEW_PRESET ? source.name : `${source.name} 복사`.slice(0, 80);
   for (const { key, kind } of EDIT_FIELDS) form.elements[key].value = kind === 'time' ? formatTime(source[key]) : source[key];
-  find('form-title').textContent = id ? '프리셋 수정' : '새 프리셋';
+  find('form-title').textContent = id ? '타이머 수정' : '새 타이머';
   showMessage('');
   updatePreview();
   form.scrollIntoView({ block: 'start' });

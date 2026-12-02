@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --base: #101820; --text: #ffffff;
-  --work: #086b47; --rest: #702459; --prep: #f4ce46; --cooldown: #164e87;
+  --work: #086b47; --rest: #702459; --prep: #cbd5e1; --accent: #4bc2fe;   /* 12-02 v02: 서킷은 노랑을 쓰지 않음 — 준비는 밝은 회색, 버튼·선택은 하늘색 */ --cooldown: #164e87;
   --ink: #101820;
   font-family: system-ui, sans-serif;
   font-size: 20px;
@@ -26,7 +26,7 @@ section[data-panel="timer"] { flex: 1; display: flex; flex-direction: column; mi
 #timer-active { flex: 1; display: flex; flex-direction: column; gap: .4rem; min-height: 0; }
 .topbar { display: flex; gap: .5rem; align-items: center; }
 .topbar select { flex: 1; min-width: 0; min-height: 44px; }
-.edit-link { flex: none; color: var(--ink); background: var(--prep); font-weight: 800; text-decoration: none; padding: .55rem .9rem; border-radius: .3rem; white-space: nowrap; }
+.edit-link { flex: none; color: var(--ink); background: var(--accent); font-weight: 800; text-decoration: none; padding: .55rem .9rem; border-radius: .3rem; white-space: nowrap; }
 .line { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stats { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; white-space: nowrap; }
 .stats strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; margin-left: .2rem; }
@@ -40,12 +40,12 @@ section[data-panel="timer"] { flex: 1; display: flex; flex-direction: column; mi
 .countdown { font-size: min(19vw, 30vh); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
 @supports (font-size: 1cqh) { .countdown { font-size: min(36cqw, 62cqh); } }
 .next-band { margin: 0; padding: .45rem .8rem; border-radius: .4rem; font-weight: 800; font-size: clamp(1rem, 4.5vw, 1.6rem); text-align: center; font-variant-numeric: tabular-nums; border: 2px solid #ffffff55; }
-progress { width: 100%; height: 1rem; accent-color: var(--prep); }
+progress { width: 100%; height: 1rem; accent-color: var(--accent); }
 .controls { display: flex; gap: .5rem; margin-block: .25rem; }
 button { flex: 1; min-width: 0; min-height: 56px; padding: .6rem .3rem; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; font-size: clamp(.85rem, 4.2vw, 1.15rem); border-radius: .4rem; }
-button.primary { min-height: 72px; font-size: clamp(1.3rem, 6vw, 2rem); background: var(--prep); color: var(--ink); border: none; }
+button.primary { min-height: 72px; font-size: clamp(1.3rem, 6vw, 2rem); background: var(--accent); color: var(--ink); border: none; }
 button:disabled { opacity: .5; cursor: default; }
-button:focus-visible { outline: 4px solid var(--prep); outline-offset: 4px; }
+button:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
 
 /* iPad / landscape: one compact top row, the card fills the rest, everything centred */
 @media (orientation: landscape) and (min-width: 700px) {
@@ -62,16 +62,16 @@ button:focus-visible { outline: 4px solid var(--prep); outline-offset: 4px; }
 /* ---------- nav ---------- */
 nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; padding-top: .4rem; padding-bottom: max(.6rem, env(safe-area-inset-bottom)); }
 nav a { color: white; text-align: center; text-decoration: none; padding: .7rem .15rem; min-height: 44px; border: 2px solid white; font-size: clamp(.75rem, 3vw, 1rem); white-space: nowrap; }
-nav a[aria-current] { background: var(--prep); color: var(--ink); font-weight: 800; }
-a:focus-visible { outline: 4px solid var(--prep); outline-offset: 4px; }
+nav a[aria-current] { outline: 3px solid var(--accent); outline-offset: -3px; color: #fff; font-weight: 800; }
+a:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
 
 /* ---------- presets ---------- */
 .note { font-size: .8rem; opacity: .8; }
-.note a { color: var(--prep); }
+.note a { color: var(--accent); }
 select, input { font: inherit; min-height: 48px; width: 100%; padding: .4rem .6rem; background: #fff; color: var(--ink); border-radius: .3rem; border: 2px solid #fff; }
 section[data-panel="presets"], section[data-panel="settings"], section[data-panel="stopwatch"] { flex: 1; min-height: 0; overflow-y: auto; }
 section[data-panel="presets"] .controls, #timer-result .controls { flex-wrap: wrap; }
-form { margin-block: 1rem; padding: 1rem; border: 2px solid var(--prep); border-radius: .5rem; }
+form { margin-block: 1rem; padding: 1rem; border: 2px solid var(--accent); border-radius: .5rem; }
 form label { display: block; margin-block: .6rem; font-weight: 700; }
 .rows { display: grid; gap: .5rem; margin-block: .75rem; }
 .row { display: grid; grid-template-columns: 1.1rem 1fr 3rem minmax(6.5rem, 9rem) 3rem; align-items: center; gap: .5rem; padding: .4rem .6rem; border-radius: .5rem; background: #1b2631; }
@@ -91,7 +91,7 @@ form label { display: block; margin-block: .6rem; font-weight: 700; }
 .preset-list { list-style: none; padding: 0; }
 .preset-list li { border-top: 1px solid #ffffff44; padding-block: .5rem; }
 .preset-title { margin: 0; font-weight: 800; }
-#form-message { font-weight: 700; color: var(--prep); }
+#form-message { font-weight: 700; color: var(--accent); }
 
 /* iPad·iPhone Safari: 입력 칸을 누르면 화면이 확대되지 않게 글자 16px 이상, 버튼 연타가 더블탭 확대로 잡히지 않게 */
 input, select, textarea { font-size: max(16px, 1em); }

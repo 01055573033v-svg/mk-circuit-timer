@@ -8,9 +8,9 @@
   <title>백만킬로 서킷 타이머</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=20261202-count5">
+  <link rel="stylesheet" href="./styles.css?v=20261202-terms">
   <script type="module" src="./src/router.js"></script>
-  <script type="module" src="./src/timer-view.js?v=20261202-count5"></script>
+  <script type="module" src="./src/timer-view.js?v=20261202-terms"></script>
 </head>
 <body>
   <header><h1>백만킬로 서킷 타이머</h1></header>
@@ -18,9 +18,9 @@
     <section data-panel="timer" aria-labelledby="timer-title">
       <h2 id="timer-title" class="sr-only">타이머</h2>
       <div id="timer-active">
-        <div class="topbar"><select id="preset-picker" aria-label="프리셋 고르기"></select><a class="edit-link" href="#presets">편집</a><button id="fullscreen" type="button" class="fs-button" aria-pressed="false">전체화면</button></div>
+        <div class="topbar"><select id="preset-picker" aria-label="타이머 고르기"></select><a class="edit-link" href="#presets">편집</a><button id="fullscreen" type="button" class="fs-button" aria-pressed="false">전체화면</button></div>
         <p id="preset-name" class="note line"></p>
-        <div class="stats"><span>사이클 <strong id="sets-left">2</strong></span><span id="laps-box">바퀴 <strong id="laps-left">2</strong></span><span>라운드 <strong id="station">—/7</strong></span><span>전체 <strong id="total-time">23:05</strong></span></div>
+        <div class="stats"><span>세트 <strong id="sets-left">2</strong></span><span id="laps-box">라운드 <strong id="laps-left">2</strong></span><span>종목 <strong id="station">—/7</strong></span><span>전체 <strong id="total-time">23:05</strong></span></div>
         <div id="phase" class="phase prep"><p id="phase-label">준비</p><div id="segment-time" class="countdown" aria-label="현재 구간 남은 시간">00:05</div></div>
         <p id="next-band" class="next-band work">다음: 운동 00:40</p>
         <progress id="timer-progress" max="1" value="0" aria-label="전체 진행률"></progress>
@@ -30,11 +30,11 @@
       <div id="timer-result" role="status" hidden><h3>완료</h3><p>결과 · 총 시간 <strong id="result-time">00:00</strong></p><div class="controls"><button id="again" type="button">다시 시작</button></div></div>
     </section>
     <section data-panel="presets" aria-labelledby="presets-title" hidden>
-      <h2 id="presets-title">프리셋</h2>
-      <p class="note">이 기기에만 저장됩니다(서버 없음). 기본 프리셋은 「복사해서 수정」으로 바꿔 저장하세요.</p>
-      <div class="controls"><button id="new-preset" type="button">새 프리셋 만들기</button></div>
+      <h2 id="presets-title">타이머 목록</h2>
+      <p class="note">기본 타이머는 「복사해서 수정」으로 바꿔 저장하세요.</p>
+      <div class="controls"><button id="new-preset" type="button">새 타이머 만들기</button></div>
       <form id="preset-form" hidden novalidate>
-        <h3 id="form-title">새 프리셋</h3>
+        <h3 id="form-title">새 타이머</h3>
         <label>이름 <input name="name" type="text" maxlength="80" required></label>
         <div id="form-fields" class="rows"></div>
         <p id="form-preview" class="note" aria-live="polite"></p>
@@ -47,11 +47,11 @@
       <h2 id="stopwatch-title">스톱워치</h2><p>준비 중</p>
     </section>
     <section data-panel="settings" aria-labelledby="settings-title" hidden>
-      <h2 id="settings-title">설정</h2><p>준비·운동·휴식, 라운드, 사이클(세트), 사이클 사이 휴식, 쿨 다운은 <a href="#presets">프리셋 탭</a>에서 바꾸고 저장합니다.</p><div class="controls"><button id="sound" type="button" aria-pressed="true">소리 켬</button></div><p class="note">소리: 구간 시작음 · 끝나기 5·4·3·2·1초 카운트다운 · 완료음을 모두 켜고 끕니다(진동은 그대로).</p><p class="note">서버·로그인·DB 없이 이 기기에만 저장합니다. 다른 폰에서는 다시 만들어야 합니다.</p>
+      <h2 id="settings-title">설정</h2><p>준비·운동·휴식, 종목, 세트, 세트 사이 휴식, 쿨 다운은 <a href="#presets">타이머 목록</a>에서 바꾸고 저장합니다. 이 기기에만 저장.</p><div class="controls"><button id="sound" type="button" aria-pressed="true">소리 켬</button></div><p class="note">소리: 구간 시작음 · 끝나기 5·4·3·2·1초 카운트다운 · 완료음을 모두 켜고 끕니다(진동은 그대로).</p><p class="note">서버·로그인·DB 없이 이 기기에만 저장합니다. 다른 폰에서는 다시 만들어야 합니다.</p>
     </section>
   </main>
   <nav aria-label="주 메뉴">
-    <a href="#timer" aria-current="page">타이머</a><a href="#presets">프리셋</a><a href="#stopwatch">스톱워치</a><a href="#settings">설정</a>
+    <a href="#timer" aria-current="page">타이머</a><a href="#presets">목록</a><a href="#stopwatch">스톱워치</a><a href="#settings">설정</a>
   </nav>
   <noscript>탭 전환에는 JavaScript가 필요합니다. 타이머 실행에도 JavaScript가 필요합니다.</noscript>
 </body>

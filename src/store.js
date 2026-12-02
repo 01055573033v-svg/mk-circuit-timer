@@ -1,4 +1,4 @@
-import { validatePreset, BUILTIN_PRESETS } from './presets.js';
+import { validatePreset, BUILTIN_PRESETS } from './presets.js?v=20261202-terms';
 
 /** Device-local presets (localStorage). Pure apart from the injected storage object. */
 export const STORAGE_KEY = 'mk-circuit-timer.presets.v1';
@@ -15,9 +15,9 @@ export const EDIT_FIELDS = Object.freeze([
   Object.freeze({ key: 'prep', label: '준비', kind: 'time', color: 'prep', min: 0, max: 3600 }),
   Object.freeze({ key: 'work', label: '운동', kind: 'time', color: 'work', min: 1, max: 3600 }),
   Object.freeze({ key: 'rest', label: '휴식', kind: 'time', color: 'rest', min: 0, max: 3600 }),
-  Object.freeze({ key: 'stations', label: '라운드', hint: '종목 수', kind: 'count', color: 'round', min: 1, max: 99 }),
-  Object.freeze({ key: 'sets', label: '사이클', hint: '세트 수', kind: 'count', color: 'cycle', min: 1, max: 99 }),
-  Object.freeze({ key: 'setRest', label: '사이클 사이 휴식', kind: 'time', color: 'setrest', min: 0, max: 3600 }),
+  Object.freeze({ key: 'stations', label: '종목', hint: '동작 수', kind: 'count', color: 'round', min: 1, max: 99 }),
+  Object.freeze({ key: 'sets', label: '세트', hint: '반복 수', kind: 'count', color: 'cycle', min: 1, max: 99 }),
+  Object.freeze({ key: 'setRest', label: '세트 사이 휴식', kind: 'time', color: 'setrest', min: 0, max: 3600 }),
   Object.freeze({ key: 'cooldown', label: '쿨 다운', kind: 'time', color: 'cooldown', min: 0, max: 3600 }),
 ]);
 
@@ -39,17 +39,17 @@ export const NEW_PRESET = Object.freeze({
 
 export const BUILTINS = Object.freeze([
   Object.freeze({ id: 'builtin-4020', builtin: true, ...NEW_PRESET, name: '40/20 · 7종목 × 3세트' }),
-  Object.freeze({ id: 'builtin-hs-4020-3x2', builtin: true, ...NEW_PRESET, laps: 3, sets: 2, setRest: 600, name: '고등부 40/20 · 7종목 × 3바퀴 × 2세트(세트 사이 10분)' }),
-  Object.freeze({ id: 'builtin-winter-2', builtin: true, ...BUILTIN_PRESETS[1], name: '동계 30/15 · 7종목 × 2바퀴 × 2세트(중등)' }),
-  Object.freeze({ id: 'builtin-winter-3', builtin: true, ...BUILTIN_PRESETS[1], sets: 3, name: '동계 30/15 · 7종목 × 2바퀴 × 3세트(고등)' }),
+  Object.freeze({ id: 'builtin-hs-4020-3x2', builtin: true, ...NEW_PRESET, laps: 3, sets: 2, setRest: 600, name: '고등부 40/20 · 7종목 × 3라운드 × 2세트(세트 사이 10분)' }),
+  Object.freeze({ id: 'builtin-winter-2', builtin: true, ...BUILTIN_PRESETS[1], name: '동계 30/15 · 7종목 × 2라운드 × 2세트(중등)' }),
+  Object.freeze({ id: 'builtin-winter-3', builtin: true, ...BUILTIN_PRESETS[1], sets: 3, name: '동계 30/15 · 7종목 × 2라운드 × 3세트(고등)' }),
   // 12-02 코치 확정 v02(12/10·17 ②안 → 12/24 고S만 ①안) — 연구 채팅 대조 보고 2장 기준.
-  Object.freeze({ id: 'builtin-jump-2040', builtin: true, ...NEW_PRESET, stations: 5, sets: 2, work: 20, rest: 40, lapRest: 40, setRest: 120, name: '점프 20/40 · 5종목 × 2사이클(저강도 · ②안)' }),
+  Object.freeze({ id: 'builtin-jump-2040', builtin: true, ...NEW_PRESET, stations: 5, sets: 2, work: 20, rest: 40, lapRest: 40, setRest: 120, name: '점프 20/40 · 5종목 × 2세트(저강도 · ②안)' }),
   Object.freeze({ id: 'builtin-ankle-hip-3', builtin: true, ...NEW_PRESET, stations: 4, sets: 1, work: 40, rest: 0, lapRest: 0, setRest: 0, name: '발목·골반 준비 3분 · 40초 × 4' }),
   Object.freeze({ id: 'builtin-camp-a', builtin: true, ...NEW_PRESET, stations: 8, sets: 1, work: 40, rest: 20, lapRest: 20, setRest: 0, name: 'A 준비 v2 · 8동작' }),
   Object.freeze({ id: 'builtin-prep-a9', builtin: true, ...NEW_PRESET, stations: 9, sets: 1, work: 40, rest: 20, lapRest: 20, setRest: 0, name: 'A 준비 v2 · 40/20 × 9' }),
   Object.freeze({ id: 'builtin-jump-low-2040', builtin: true, ...NEW_PRESET, stations: 2, sets: 2, work: 20, rest: 40, lapRest: 40, setRest: 40, name: '점프 저강도 20/40' }),
   Object.freeze({ id: 'builtin-jump-pair-2030', builtin: true, ...NEW_PRESET, stations: 22, sets: 1, work: 20, rest: 30, lapRest: 30, setRest: 0, name: '점프 세트 2조 교대 20/30' }),
-  Object.freeze({ id: 'builtin-camp-c', builtin: true, ...NEW_PRESET, stations: 7, sets: 2, work: 40, rest: 20, lapRest: 20, setRest: 60, cooldown: 180, name: '전지 C 맨몸 · 40/20 · 7종목 × 2사이클' }),
+  Object.freeze({ id: 'builtin-camp-c', builtin: true, ...NEW_PRESET, stations: 7, sets: 2, work: 40, rest: 20, lapRest: 20, setRest: 60, cooldown: 180, name: '전지 C 맨몸 · 40/20 · 7종목 × 2세트' }),
 ]);
 
 /** Build a preset from form values (strings or numbers). Throws with a Korean message when invalid. */
@@ -96,7 +96,7 @@ export function writeSaved(storage, list) {
 export function upsert(list, preset) {
   const index = list.findIndex(item => item.id === preset.id);
   if (index >= 0) return list.map((item, i) => (i === index ? preset : item));
-  if (list.length >= MAX_SAVED) throw new RangeError(`저장은 ${MAX_SAVED}개까지입니다. 쓰지 않는 프리셋을 지워 주세요.`);
+  if (list.length >= MAX_SAVED) throw new RangeError(`저장은 ${MAX_SAVED}개까지입니다. 쓰지 않는 타이머를 지워 주세요.`);
   return [...list, preset];
 }
 
