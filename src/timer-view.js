@@ -1,8 +1,8 @@
 import { generateSegments, calculateTotalSeconds } from './segments.js';
 import { createEngine } from './engine.js';
-import { cueBetween, nextPreview } from './cues.js';
-import { unlockAudio, playCue, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261201-1930';
-import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected } from './store.js?v=20261202-v02';
+import { cueBetween, nextPreview } from './cues.js?v=20261202-count5';
+import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261202-count5';
+import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected, loadSoundOn, saveSoundOn } from './store.js?v=20261202-count5';
 
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const memory = new Map();
@@ -208,6 +208,16 @@ find('fullscreen').addEventListener('click', async () => {
   describeFullscreen();
 });
 for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, describeFullscreen);
+
+/* ---------- 소리 켬/끔 (카운트다운 5·4·3·2·1 포함 모든 소리) ---------- */
+let soundOn = loadSoundOn(store);
+function describeSound() {
+  setSoundOn(soundOn);
+  find('sound').textContent = soundOn ? '소리 켬' : '소리 끔';
+  find('sound').setAttribute('aria-pressed', String(soundOn));
+}
+find('sound').addEventListener('click', () => { soundOn = !soundOn; saveSoundOn(store, soundOn); if (soundOn) unlockAudio(); describeSound(); });
+describeSound();
 keepScreenOnWhileOpen(describeDevice);
 buildForm();
 renderList();

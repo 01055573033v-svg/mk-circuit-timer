@@ -4,6 +4,10 @@ import { validatePreset, BUILTIN_PRESETS } from './presets.js';
 export const STORAGE_KEY = 'mk-circuit-timer.presets.v1';
 export const SELECTED_KEY = 'mk-circuit-timer.selected.v1';
 export const MAX_SAVED = 20;
+export const SOUND_KEY = 'circuit-timer-sound';
+/** 소리 켬/끔 저장값: 'off' 일 때만 끔(처음엔 켬). */
+export function loadSoundOn(storage) { try { return storage.getItem(SOUND_KEY) !== 'off'; } catch { return true; } }
+export function saveSoundOn(storage, on) { try { storage.setItem(SOUND_KEY, on ? 'on' : 'off'); return true; } catch { return false; } }
 
 /** The seven rows of the editor, in the coach's order. Laps stay 1 (each round = one pass of the stations); lap rest equals rest.
  * Time rows accept seconds ("90") or minutes:seconds ("1:30"). */

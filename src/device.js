@@ -9,6 +9,10 @@ const TONES = {
 const PULSES = { go: [400], rest: [200, 100, 200], count: [60], done: [300, 100, 300, 100, 600] };
 
 let audio = null;
+let soundOn = true;
+
+/** 소리 끔이면 모든 소리(시작음 · 카운트다운 · 완료음)를 내지 않는다. 진동은 그대로. */
+export function setSoundOn(on) { soundOn = !!on; }
 
 /** Must be called inside a tap (start / resume), as iOS Safari only unlocks audio from a user gesture. */
 export function unlockAudio() {
@@ -27,7 +31,7 @@ export function unlockAudio() {
 export function playCue(cue) {
   if (!cue) return;
   if (navigator.vibrate) { try { navigator.vibrate(PULSES[cue]); } catch { /* unsupported */ } }
-  if (!audio) return;
+  if (!audio || !soundOn) return;
   if (audio.state === 'suspended') audio.resume();
   let at = audio.currentTime + 0.01;
   for (const { hz, ms } of TONES[cue]) {

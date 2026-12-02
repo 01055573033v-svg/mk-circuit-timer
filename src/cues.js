@@ -1,10 +1,11 @@
 /** Pure cue decisions between two engine snapshots (no audio, no DOM).
  * 'go'    : a work segment just began (higher tone, long vibration)
  * 'rest'  : a rest, prep or cooldown segment just began (lower tone)
- * 'count' : 3, 2, 1 seconds left in the current segment (short tick)
+ * 'count' : 5, 4, 3, 2, 1 seconds left in the current segment (short tick, every segment kind).
+ *           A segment of 5 s or less ticks only after it began (a 5 s prep ticks at 4, 3, 2, 1).
  * 'done'  : the whole run finished
  * Only the latest boundary is cued, so a phone waking from sleep does not replay missed beeps. */
-export const COUNT_FROM = 3;
+export const COUNT_FROM = 5;
 
 export function cueBetween(previous, current) {
   if (!previous || !current) return null;
@@ -15,7 +16,7 @@ export function cueBetween(previous, current) {
   }
   const before = Math.ceil(previous.segmentRemainingMs / 1000);
   const now = Math.ceil(current.segmentRemainingMs / 1000);
-  if (now < before && now >= 1 && now <= COUNT_FROM && current.segment.seconds > COUNT_FROM) return 'count';
+  if (now < before && now >= 1 && now <= COUNT_FROM && now < current.segment.seconds) return 'count';
   return null;
 }
 
