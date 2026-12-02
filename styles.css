@@ -41,7 +41,10 @@ section[data-panel="timer"] { flex: 1; display: flex; flex-direction: column; mi
 @supports (font-size: 1cqh) { .countdown { font-size: min(36cqw, 62cqh); } }
 .next-band { margin: 0; padding: .45rem .8rem; border-radius: .4rem; font-weight: 800; font-size: clamp(1rem, 4.5vw, 1.6rem); text-align: center; font-variant-numeric: tabular-nums; border: 2px solid #ffffff55; }
 progress { width: 100%; height: 1rem; accent-color: var(--accent); }
-.controls { display: flex; gap: .5rem; margin-block: .25rem; }
+.controls { display: flex; gap: .8rem; margin-block: .25rem; }   /* 12-02 v02 G2: 계측 버튼 사이 16px */
+/* 12-02 v02 G3: 초기화는 일시정지 · 건너뛰기 줄에서 떼어 다음 줄 오른쪽에(연속 터치로 눌리지 않게) */
+.reset-row { justify-content: flex-end; margin-top: 1rem; }
+.reset-row button { flex: 0 0 40%; min-height: 48px; }
 button { flex: 1; min-width: 0; min-height: 56px; padding: .6rem .3rem; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; font-size: clamp(.85rem, 4.2vw, 1.15rem); border-radius: .4rem; }
 button.primary { min-height: 72px; font-size: clamp(1.3rem, 6vw, 2rem); background: var(--accent); color: var(--ink); border: none; }
 button:disabled { opacity: .5; cursor: default; }

@@ -1,8 +1,8 @@
-import { generateSegments, calculateTotalSeconds } from './segments.js?v=20261202-terms';
+import { generateSegments, calculateTotalSeconds } from './segments.js?v=20261202-g3';
 import { createEngine } from './engine.js';
-import { cueBetween, nextPreview } from './cues.js?v=20261202-terms';
-import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261202-terms';
-import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected, loadSoundOn, saveSoundOn } from './store.js?v=20261202-terms';
+import { cueBetween, nextPreview } from './cues.js?v=20261202-g3';
+import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261202-g3';
+import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected, loadSoundOn, saveSoundOn } from './store.js?v=20261202-g3';
 
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const memory = new Map();
@@ -82,10 +82,15 @@ function render() {
   band.textContent = next.text;
   band.className = `next-band ${next.kind === 'work' || next.kind === 'prep' || next.kind === 'cooldown' ? next.kind : next.kind === 'end' ? 'end' : 'rest'}`;
 }
+const RESET_SECOND_TAP_MS = 600;
 function confirmReset() {
   const button = find('reset');
-  if (button.dataset.armed === '1') { delete button.dataset.armed; button.textContent = '초기화'; return true; }
-  button.dataset.armed = '1'; button.textContent = '한 번 더';
+  // 12-02 v02 G3: 두 번 눌러야 초기화. 첫 번째 뒤 0.6초 안의 두 번째(연속 터치 · 두 번 톡)는 세지 않는다.
+  if (button.dataset.armed === '1') {
+    if (Date.now() - Number(button.dataset.armedAt) < RESET_SECOND_TAP_MS) return false;
+    delete button.dataset.armed; button.textContent = '초기화'; return true;
+  }
+  button.dataset.armed = '1'; button.dataset.armedAt = String(Date.now()); button.textContent = '한 번 더';
   setTimeout(() => { if (button.dataset.armed) { delete button.dataset.armed; button.textContent = '초기화'; } }, 3000);
   return false;
 }

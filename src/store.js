@@ -1,4 +1,4 @@
-import { validatePreset, BUILTIN_PRESETS } from './presets.js?v=20261202-terms';
+import { validatePreset, BUILTIN_PRESETS } from './presets.js?v=20261202-g3';
 
 /** Device-local presets (localStorage). Pure apart from the injected storage object. */
 export const STORAGE_KEY = 'mk-circuit-timer.presets.v1';
