@@ -109,3 +109,29 @@ body.fs header { display: none; }
 body.fs header, body.fs main, body.fs nav { max-width: none; }
 body.fs nav { padding-top: .2rem; padding-bottom: max(.3rem, env(safe-area-inset-bottom)); }
 @media (display-mode: standalone), (display-mode: fullscreen) { header { display: none; } }
+
+/* 12-03 코치(아이패드 가로 영상): 타이머 화면이 위아래로 밀리지 않게 한 화면에 고정.
+   문서 높이 = 보이는 화면 높이(100dvh) · 넘침 숨김 · 손가락 끌기 되튐 없음. 목록 · 설정은 그 칸 안에서만 스크롤.
+   가로(아이패드)에서는 버튼 · 글자 · 여백을 화면 높이에 맞춰 줄이고, 숫자는 남는 칸(.phase 컨테이너)에 맞춰 자동으로 커진다. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { height: 100vh; height: 100dvh; min-height: 0; }
+section[data-panel="presets"], section[data-panel="settings"], section[data-panel="stopwatch"] { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+#timer-active { overflow: hidden; touch-action: none; }
+.phase { min-height: min(10rem, 24dvh); }
+@media (orientation: landscape) and (min-width: 700px) {
+  /* 보이는 줄 7개(위 막대 · 숫자 줄 · 큰 칸 · 다음 · 진행 막대 · 버튼 · 초기화)를 격자로: 큰 칸만 남는 높이를 받고, 나머지는 제 높이 */
+  #timer-active { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto auto auto; gap: clamp(.15rem, .8dvh, .4rem); }
+  .phase { min-height: 0; }
+  .topbar select, .fs-button { min-height: clamp(36px, 6dvh, 44px); }
+  .edit-link { padding: clamp(.3rem, 1.2dvh, .55rem) .9rem; }
+  .stats strong { font-size: clamp(1rem, 3.6dvh, 1.4rem); }
+  .next-band { font-size: clamp(.9rem, 3.4dvh, 1.6rem); padding: clamp(.15rem, .9dvh, .45rem) .8rem; }
+  progress { height: clamp(.5rem, 1.6dvh, 1rem); }
+  .controls { margin-block: clamp(0rem, .4dvh, .25rem); }
+  button { min-height: clamp(40px, 7.5dvh, 56px); }
+  button.primary { min-height: clamp(48px, 10dvh, 72px); font-size: clamp(1.1rem, 4.5dvh, 2rem); }
+  .reset-row { margin-top: clamp(.3rem, 1.6dvh, 1rem); }
+  .reset-row button { min-height: clamp(36px, 6.5dvh, 48px); }
+  nav { padding-top: clamp(.15rem, .8dvh, .4rem); }
+  nav a { min-height: clamp(32px, 5.5dvh, 40px); padding: clamp(.2rem, 1dvh, .45rem) .15rem; }
+}
