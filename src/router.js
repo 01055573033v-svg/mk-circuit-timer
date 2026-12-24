@@ -14,7 +14,7 @@ export function startRouter() {
       if (link.hash === `#${route}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    document.title = `${links.find(link => link.hash === `#${route}`).textContent} · 백만킬로 서킷 타이머`;
+    document.title = `${links.find(link => link.hash === `#${route}`).textContent} · 서킷 타이머`;
   }
   window.addEventListener('hashchange', render);
   render();

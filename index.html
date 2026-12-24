@@ -9,23 +9,29 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>백만킬로 서킷 타이머</title>
+  <title>서킷 타이머</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./styles.css?v=20261224-ipadfs">
-  <script type="module" src="./src/router.js"></script>
-  <script type="module" src="./src/timer-view.js?v=20261224-ipadfs"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261224-blocks">
+  <script type="module" src="./src/router.js?v=20261224-blocks"></script>
+  <script type="module" src="./src/timer-view.js?v=20261224-blocks"></script>
 </head>
 <body>
-  <header><h1>백만킬로 서킷 타이머</h1></header>
+  <header><h1>서킷 타이머</h1></header>
   <main>
     <section data-panel="timer" aria-labelledby="timer-title">
       <h2 id="timer-title" class="sr-only">타이머</h2>
       <div id="timer-active">
         <div class="topbar"><select id="preset-picker" aria-label="타이머 고르기"></select><a class="edit-link" href="#presets">편집</a><button id="fullscreen" type="button" class="fs-button" aria-pressed="false">전체화면</button></div>
         <p id="preset-name" class="note line"></p>
-        <div class="stats"><span>세트 <strong id="sets-left">2</strong></span><span id="laps-box">라운드 <strong id="laps-left">2</strong></span><span>종목 <strong id="station">—/7</strong></span><span>전체 <strong id="total-time">23:05</strong></span></div>
+        <div class="stats"><span id="stat-sets">세트 <strong id="sets-left">2</strong></span><span id="laps-box">라운드 <strong id="laps-left">2</strong></span><span id="stat-station">종목 <strong id="station">—/7</strong></span><span id="stat-block" hidden>블록 <strong id="block-count">1/1</strong></span><span>전체 <strong id="total-time">23:05</strong></span></div>
+        <!-- 12-24 다단계 블록 모드: 현재 블록 이름 · 회차/총 회차 · 다음 블록 미리보기 (아이패드 멀리서도 보이게 크게) -->
+        <div id="block-bar" class="block-bar" hidden>
+          <div class="block-head"><span id="block-kicker" class="block-kicker">블록 1/1</span><strong id="block-name" class="block-name">—</strong></div>
+          <div class="block-rep"><span id="block-rep-label">회차</span><strong id="block-rep">—</strong></div>
+          <p id="block-next" class="block-next"></p>
+        </div>
         <div id="phase" class="phase prep"><p id="phase-label">준비</p><div id="segment-time" class="countdown" aria-label="현재 구간 남은 시간">00:05</div></div>
         <p id="next-band" class="next-band work">다음: 운동 00:40</p>
         <progress id="timer-progress" max="1" value="0" aria-label="전체 진행률"></progress>
@@ -38,7 +44,7 @@
     <section data-panel="presets" aria-labelledby="presets-title" hidden>
       <h2 id="presets-title">타이머 목록</h2>
       <p class="note">기본 타이머 바꾸기: 「복사해서 수정」 → 저장</p>
-      <div class="controls"><button id="new-preset" type="button">새 타이머 만들기</button></div>
+      <div class="controls"><button id="new-preset" type="button">새 타이머 만들기</button><button id="new-block-preset" type="button">새 블록 타이머 만들기</button></div>
       <form id="preset-form" hidden novalidate>
         <h3 id="form-title">새 타이머</h3>
         <label>이름 <input name="name" type="text" maxlength="80" required></label>
@@ -47,13 +53,26 @@
         <p id="form-message" role="status"></p>
         <div class="controls"><button type="submit">저장</button><button id="form-close" type="button">닫기</button></div>
       </form>
+      <!-- 12-24 다단계 블록 편집: 블록 추가 / 삭제 / 순서(↑↓) 유지, 다음 블록 중간휴식 -->
+      <form id="block-form" hidden novalidate>
+        <h3 id="block-form-title">새 블록 타이머</h3>
+        <label>이름 <input name="name" type="text" maxlength="80" required></label>
+        <div id="block-rows" class="block-rows"></div>
+        <div class="controls"><button id="block-add" type="button">+ 블록 추가</button></div>
+        <p id="block-preview" class="note" aria-live="polite"></p>
+        <p id="block-message" role="status"></p>
+        <div class="controls"><button type="submit">저장</button><button id="block-close" type="button">닫기</button></div>
+      </form>
+      <h3 class="list-heading">서킷 타이머</h3>
       <ul id="preset-list" class="preset-list"></ul>
+      <h3 class="list-heading">블록 타이머</h3>
+      <ul id="block-list" class="preset-list"></ul>
     </section>
     <section data-panel="stopwatch" aria-labelledby="stopwatch-title" hidden>
       <h2 id="stopwatch-title">스톱워치</h2><p>준비 중</p>
     </section>
     <section data-panel="settings" aria-labelledby="settings-title" hidden>
-      <h2 id="settings-title">설정</h2><p>준비·운동·휴식, 종목, 세트, 세트 사이 휴식, 쿨 다운은 <a href="#presets">타이머 목록</a>에서 바꾸고 저장합니다. 이 기기에만 저장.</p><div class="controls"><button id="sound" type="button" aria-pressed="true">소리 켬</button></div><p class="note">소리: 구간 시작음 · 끝나기 5·4·3·2·1초 카운트다운 · 완료음을 모두 켜고 끕니다(진동은 그대로).</p><p class="note">서버·로그인·DB 없이 이 기기에만 저장합니다. 다른 폰에서는 다시 만들어야 합니다.</p>
+      <h2 id="settings-title">설정</h2><p>준비·운동·휴식, 종목, 세트, 세트 사이 휴식, 쿨 다운은 <a href="#presets">타이머 목록</a>에서 바꾸고 저장합니다. 블록 타이머는 <a href="#presets">타이머 목록</a>의 「블록 타이머」에서 블록을 추가·삭제하고 순서를 바꿉니다. 이 기기에만 저장.</p><div class="controls"><button id="sound" type="button" aria-pressed="true">소리 켬</button></div><p class="note">소리: 구간 시작음 · 끝나기 5·4·3·2·1초 카운트다운 · 완료음을 모두 켜고 끕니다(진동은 그대로).</p><p class="note">서버·로그인·DB 없이 이 기기에만 저장합니다. 다른 폰에서는 다시 만들어야 합니다.</p>
     </section>
   </main>
   <nav aria-label="주 메뉴">
