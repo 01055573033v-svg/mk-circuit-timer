@@ -1,4 +1,4 @@
-import { formatTime, parseTime } from './store.js?v=20261224-blocks';
+import { formatTime, parseTime } from './store.js?v=20261224-polish';
 
 /** 다단계(블록) 타이머: 블록을 순서대로 이어 실행한다.
  * 각 블록 = { name, reps, workSec, restSec, betweenRestSec }.
