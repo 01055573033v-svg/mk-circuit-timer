@@ -35,8 +35,19 @@ section[data-panel="timer"] { flex: 1; display: flex; flex-direction: column; mi
 .prep { background: var(--prep); color: var(--ink); }
 .work { background: var(--work); color: white; }
 .rest { background: var(--rest); color: white; }
+.between { background: var(--cooldown); color: white; }   /* 12-24 블록 사이 중간휴식 */
 .cooldown { background: var(--cooldown); color: white; }
 .end { background: #2b3540; color: white; }
+/* 12-24 다단계 블록 모드: 현재 블록 이름 · 회차/총 회차 · 다음 블록 미리보기 */
+.block-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head rep" "next next"; gap: .1rem .6rem; align-items: center; padding: .35rem .7rem; border-radius: .45rem; background: #1b2631; border: 2px solid #ffffff33; }
+.block-head { grid-area: head; display: flex; align-items: baseline; gap: .5rem; min-width: 0; }
+.block-kicker { flex: none; font-size: clamp(.75rem, 1.1vw + .8vh, 1rem); font-weight: 800; color: var(--accent); white-space: nowrap; }
+.block-name { min-width: 0; font-size: clamp(1.2rem, 2.4vw + 1.6vh, 2.1rem); font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.block-rep { grid-area: rep; display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; }
+.block-rep span { font-size: clamp(.75rem, 1.1vw + .8vh, 1rem); font-weight: 700; opacity: .8; }
+.block-rep strong { font-size: clamp(1.4rem, 2vw + 2.4vh, 2.5rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.block-next { grid-area: next; margin: 0; font-size: clamp(.85rem, 1.1vw + 1.1vh, 1.2rem); font-weight: 800; color: #ffffffdd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) { .block-next { white-space: normal; } }   /* 좁은 세로 화면에서는 다음 블록 미리보기를 줄바꿈해 다 보이게 */
 .countdown { font-size: min(19vw, 30vh); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
 @supports (font-size: 1cqh) { .countdown { font-size: min(36cqw, 62cqh); } }
 .next-band { margin: 0; padding: .45rem .8rem; border-radius: .4rem; font-weight: 800; font-size: clamp(1rem, 4.5vw, 1.6rem); text-align: center; font-variant-numeric: tabular-nums; border: 2px solid #ffffff55; }
@@ -91,10 +102,30 @@ form label { display: block; margin-block: .6rem; font-weight: 700; }
   .row-label small { display: inline; margin-left: .4rem; }
   .row button.step:first-of-type { grid-area: minus; } .row input.big { grid-area: value; font-size: 1.5rem; } .row button.step:last-of-type { grid-area: plus; }
 }
+/* 12-24 다단계 블록 편집기(아이패드 터치 친화) */
+.block-rows { display: grid; gap: .75rem; margin-block: .75rem; }
+.block-row { padding: .6rem; border-radius: .5rem; background: #1b2631; border: 1px solid #ffffff22; }
+.block-row-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; }
+.block-row-title { font-weight: 800; font-size: 1.05rem; }
+.block-row-tools { display: flex; gap: .4rem; }
+.block-row-tools button.step { flex: none; min-height: 48px; min-width: 48px; padding: 0 .7rem; font-size: 1.15rem; }
+.block-row-tools button.step[data-act="remove"] { background: #7a2233; color: #fff; border: none; }
+/* 4칸 고정(넓은 화면) → 2칸 → 1칸: 시간 칸(00:10)이 잘리지 않게 */
+.block-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem .75rem; }
+@media (max-width: 900px) { .block-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .block-fields { grid-template-columns: 1fr; } }
+.bfield { display: flex; flex-direction: column; gap: .25rem; font-weight: 700; font-size: .85rem; min-width: 0; }
+.bfield-name { grid-column: 1 / -1; }
+.bfield input { min-height: 48px; }
+.stepper { display: flex; gap: .3rem; align-items: stretch; min-width: 0; }
+.stepper input { flex: 1 1 0; width: 0; min-width: 0; padding: .25rem .2rem; text-align: center; font-size: max(16px, 1.15rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.stepper button.step { flex: none; width: 48px; min-height: 48px; padding: 0; font-size: 1.4rem; }
+.list-heading { margin: 1rem 0 .2rem; font-size: 1.05rem; color: var(--accent); }
 .preset-list { list-style: none; padding: 0; }
 .preset-list li { border-top: 1px solid #ffffff44; padding-block: .5rem; }
 .preset-title { margin: 0; font-weight: 800; }
-#form-message { font-weight: 700; color: var(--accent); }
+#form-message, #block-message { font-weight: 700; color: var(--accent); }
+#block-preview { white-space: normal; }
 
 /* iPad·iPhone Safari: 입력 칸을 누르면 화면이 확대되지 않게 글자 16px 이상, 버튼 연타가 더블탭 확대로 잡히지 않게 */
 input, select, textarea { font-size: max(16px, 1em); }
@@ -122,6 +153,12 @@ section[data-panel="presets"], section[data-panel="settings"], section[data-pane
 @media (orientation: landscape) and (min-width: 700px) {
   /* 보이는 줄 7개(위 막대 · 숫자 줄 · 큰 칸 · 다음 · 진행 막대 · 버튼 · 초기화)를 격자로: 큰 칸만 남는 높이를 받고, 나머지는 제 높이 */
   #timer-active { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto auto auto; gap: clamp(.15rem, .8dvh, .4rem); }
+  /* 블록 모드: 블록 막대가 한 줄 늘고, 그만큼 큰 숫자 칸만 남는 높이를 받는다 */
+  #timer-active.is-block { grid-template-rows: auto auto auto minmax(0, 1fr) auto auto auto auto; }
+  .block-bar { padding: clamp(.15rem, .7dvh, .35rem) .7rem; }
+  .block-name { font-size: clamp(1.1rem, 1.6vw + 1.4vh, 1.8rem); }
+  .block-rep strong { font-size: clamp(1.25rem, 1.2vw + 2.2vh, 2rem); }
+  .block-next { font-size: clamp(.8rem, .9vw + 1.1vh, 1.05rem); }
   .phase { min-height: 0; }
   .topbar select, .fs-button { min-height: clamp(36px, 6dvh, 44px); }
   .edit-link { padding: clamp(.3rem, 1.2dvh, .55rem) .9rem; }

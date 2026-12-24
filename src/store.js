@@ -1,8 +1,9 @@
-import { validatePreset, BUILTIN_PRESETS } from './presets.js?v=20261202-g3';
+import { validatePreset, BUILTIN_PRESETS } from './presets.js?v=20261224-blocks';
 
 /** Device-local presets (localStorage). Pure apart from the injected storage object. */
 export const STORAGE_KEY = 'mk-circuit-timer.presets.v1';
 export const SELECTED_KEY = 'mk-circuit-timer.selected.v1';
+export const SELECTION_KEY = 'mk-circuit-timer.selection.v2';
 export const MAX_SAVED = 20;
 export const SOUND_KEY = 'circuit-timer-sound';
 /** 소리 켬/끔 저장값: 'off' 일 때만 끔(처음엔 켬). */
@@ -114,3 +115,11 @@ export function loadSelected(storage, list) {
   return list.find(item => item.id === id) ?? list[0];
 }
 export function saveSelected(storage, id) { try { storage.setItem(SELECTED_KEY, id); } catch { /* unavailable */ } }
+/** 통합 선택(단일 타이머 ↔ 블록 타이머): { mode: 'single' | 'blocks', id }. 예전 v1 키는 그대로 둔다. */
+export function loadSelection(storage) {
+  try {
+    const parsed = JSON.parse(storage.getItem(SELECTION_KEY) ?? 'null');
+    return parsed && (parsed.mode === 'single' || parsed.mode === 'blocks') && typeof parsed.id === 'string' ? parsed : null;
+  } catch { return null; }
+}
+export function saveSelection(storage, mode, id) { try { storage.setItem(SELECTION_KEY, JSON.stringify({ mode, id })); } catch { /* unavailable */ } }

@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "백만킬로 서킷 타이머",
+  "name": "서킷 타이머",
   "short_name": "서킷타이머",
   "lang": "ko",
   "start_url": "./index.html#timer",

@@ -1,4 +1,4 @@
-import { validatePreset } from './presets.js?v=20261202-g3';
+import { validatePreset } from './presets.js?v=20261224-blocks';
 
 /** Pure expansion. Indices are one-based; inapplicable indices are null.
  * A rest belongs to the station/lap/set that just finished. */
