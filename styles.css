@@ -108,7 +108,8 @@ body.fs { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(saf
 body.fs header { display: none; }
 body.fs header, body.fs main, body.fs nav { max-width: none; }
 body.fs nav { padding-top: .2rem; padding-bottom: max(.3rem, env(safe-area-inset-bottom)); }
-@media (display-mode: standalone), (display-mode: fullscreen) { header { display: none; } }
+/* 12-24 홈 화면 앱은 이미 전체 화면이라 머리글·전체화면 단추를 숨긴다(상태 띠는 black-translucent로 화면 위에 겹치고, body 윗 여백이 safe-area-inset-top을 받는다) */
+@media (display-mode: standalone), (display-mode: fullscreen) { header { display: none; } .fs-button { display: none; } }
 
 /* 12-03 코치(아이패드 가로 영상): 타이머 화면이 위아래로 밀리지 않게 한 화면에 고정.
    문서 높이 = 보이는 화면 높이(100dvh) · 넘침 숨김 · 손가락 끌기 되튐 없음. 목록 · 설정은 그 칸 안에서만 스크롤.

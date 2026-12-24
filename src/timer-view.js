@@ -1,7 +1,7 @@
 import { generateSegments, calculateTotalSeconds } from './segments.js?v=20261202-g3';
 import { createEngine } from './engine.js';
 import { cueBetween, nextPreview } from './cues.js?v=20261202-g3';
-import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, wakeLockSupported, screenLockHeld, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261202-g3';
+import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, screenKeepAwakeHeld, screenAwakeAvailable, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261224-ipadfs';
 import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected, loadSoundOn, saveSoundOn } from './store.js?v=20261202-g3';
 
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -42,10 +42,12 @@ function fillPicker() {
   find('preset-name').textContent = summary(preset);
 }
 function describeDevice() {
-  const screen = !wakeLockSupported() ? '화면 켜짐 유지 미지원 · 기기 자동 잠금을 「안 함」으로 바꿔 주세요'
-    : screenLockHeld() ? '● 화면 켜짐 유지 중' : '화면을 한 번 누르면 화면 켜짐 유지가 켜집니다';
+  const awake = screenKeepAwakeHeld();
+  const screen = awake ? '● 화면 켜짐 유지 중'
+    : screenAwakeAvailable() ? '화면을 한 번 누르면 화면 켜짐 유지가 켜집니다'
+    : '화면 켜짐 유지 미지원 · 기기 자동 잠금을 「안 함」으로 바꿔 주세요';
   const status = find('device-status');
-  status.classList.toggle('awake', wakeLockSupported() && screenLockHeld());
+  status.classList.toggle('awake', awake);
   status.textContent = `${screen} · 아이폰은 무음 스위치를 끄고 소리를 키워 주세요`;
 }
 function render() {
