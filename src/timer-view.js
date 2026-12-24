@@ -1,9 +1,9 @@
-import { generateSegments, calculateTotalSeconds } from './segments.js?v=20261224-blocks';
-import { createEngine } from './engine.js?v=20261224-blocks';
-import { cueBetween, nextPreview } from './cues.js?v=20261224-blocks';
-import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, screenKeepAwakeHeld, screenAwakeAvailable, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261224-blocks';
-import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected, loadSoundOn, saveSoundOn, loadSelection, saveSelection } from './store.js?v=20261224-blocks';
-import { allBlockPresets, loadSavedBlocks, writeSavedBlocks, upsertBlock, removeBlock, blockFromValues, generateBlockSegments, blockSummary, blockPreviewText } from './blocks.js?v=20261224-blocks';
+import { generateSegments, calculateTotalSeconds } from './segments.js?v=20261224-polish';
+import { createEngine } from './engine.js?v=20261224-polish';
+import { cueBetween, nextPreview } from './cues.js?v=20261224-polish';
+import { unlockAudio, playCue, setSoundOn, keepScreenOn, keepScreenOnWhileOpen, screenKeepAwakeHeld, screenAwakeAvailable, fullscreenSupported, inFullscreen, toggleFullscreen } from './device.js?v=20261224-polish';
+import { EDIT_FIELDS, formatTime, parseTime, NEW_PRESET, allPresets, loadSaved, writeSaved, upsert, remove, presetFromForm, newId, loadSelected, saveSelected, loadSoundOn, saveSoundOn, loadSelection, saveSelection } from './store.js?v=20261224-polish';
+import { allBlockPresets, loadSavedBlocks, writeSavedBlocks, upsertBlock, removeBlock, blockFromValues, generateBlockSegments, blockSummary, blockPreviewText } from './blocks.js?v=20261224-polish';
 
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const memory = new Map();
@@ -101,10 +101,26 @@ function renderBlockBar(s) {
   find('block-rep').textContent = `${seg.repIndex}/${seg.reps}`;
   find('block-next').textContent = nextBlock ? `다음 블록: ${blockPreviewText(nextBlock)}` : '마지막 블록';
 }
+/* 12-24 apple-design #13: 구간 전환의 비프·진동과 배경·숫자 상태 변경을 같은 프레임에 묶는다.
+   화면(DOM)을 먼저 새 상태로 칠하고, 소리·진동은 그 프레임의 requestAnimationFrame에서 함께 시작한다.
+   탭이 숨겨져 rAF가 멈추는 백그라운드일 때만 바로 재생한다. 음소거·초기화 안전장치는 device.js의 playCue 그대로. */
+let cueFrame = 0;
+let cuePending = null;
+function playCueInFrame(cue) {
+  if (!cue) return;
+  if (document.hidden || typeof requestAnimationFrame !== 'function') { playCue(cue); return; }
+  cuePending = cue;
+  if (cueFrame) return;
+  cueFrame = requestAnimationFrame(() => { cueFrame = 0; const pending = cuePending; cuePending = null; if (!document.hidden) playCue(pending); });   // 그새 탭이 숨겨졌으면 묵은 소리는 버린다
+}
 function render() {
   const s = engine.snapshot();
-  playCue(cueBetween(last, s));
+  const cue = cueBetween(last, s);
   last = s;
+  paint(s);
+  playCueInFrame(cue);
+}
+function paint(s) {
   const done = s.state === 'done';
   const blockMode = mode === 'blocks';
   find('timer-active').hidden = done;
@@ -466,6 +482,8 @@ function buildBlockEditor() {
 }
 
 /* ---------- wiring ---------- */
+/* 12-24 apple-design #1: iOS Safari는 빈 touchstart 리스너가 있어야 :active(누르는 순간 반응)를 칠한다 */
+document.addEventListener('touchstart', () => {}, { passive: true });
 find('preset-picker').addEventListener('change', event => select(event.target.value));
 find('start').addEventListener('click', () => { unlockAudio(); keepScreenOn(true).then(describeDevice); engine.start(); render(); });
 find('pause').addEventListener('click', () => {

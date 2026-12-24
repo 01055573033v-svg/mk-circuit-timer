@@ -8,16 +8,16 @@
   background: var(--base); color: var(--text);
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; }
+html, body { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* 12-24 apple-design #15: 가로 회전 때 iOS가 글자를 임의로 키우지 않게 */
 body {
   margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
   padding: max(.5rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) 0 max(.75rem, env(safe-area-inset-left));
 }
 header, main, nav { width: 100%; max-width: 70rem; margin-inline: auto; }
 main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-header h1 { margin: 0 0 .3rem; font-size: clamp(.9rem, 3vw, 1.1rem); opacity: .75; }
-h2 { font-size: 1.3rem; }
-p, li { line-height: 1.5; }
+header h1 { margin: 0 0 .3rem; font-size: clamp(.9rem, 3vw, 1.1rem); letter-spacing: -.01em; opacity: .75; }
+h2 { font-size: 1.3rem; letter-spacing: -.01em; line-height: 1.2; }
+p, li { line-height: 1.5; }   /* 12-24 apple-design #15: 제목·숫자는 좁게·타이트, 본문은 1.5 여유 */
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -26,10 +26,12 @@ section[data-panel="timer"] { flex: 1; display: flex; flex-direction: column; mi
 #timer-active { flex: 1; display: flex; flex-direction: column; gap: .4rem; min-height: 0; }
 .topbar { display: flex; gap: .5rem; align-items: center; }
 .topbar select { flex: 1; min-width: 0; min-height: 44px; }
-.edit-link { flex: none; color: var(--ink); background: var(--accent); font-weight: 800; text-decoration: none; padding: .55rem .9rem; border-radius: .3rem; white-space: nowrap; }
+/* 12-24 apple-design #10: 편집 링크도 손가락 최소 터치 영역 44px 확보(inline-flex라 #1 눌림 축소도 먹는다) */
+.edit-link { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--ink); background: var(--accent); font-weight: 800; text-decoration: none; padding: .55rem .9rem; border-radius: .3rem; white-space: nowrap; }
 .line { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stats { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; white-space: nowrap; }
-.stats strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; margin-left: .2rem; }
+.stats strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; letter-spacing: -.01em; margin-left: .2rem; }
+#result-time { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .phase { flex: 1; min-height: 10rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-radius: .5rem; padding: .5rem; container-type: size; }
 .phase p { margin: 0; font-size: clamp(1.1rem, 4vw, 1.8rem); font-weight: 800; }
 .prep { background: var(--prep); color: var(--ink); }
@@ -42,13 +44,14 @@ section[data-panel="timer"] { flex: 1; display: flex; flex-direction: column; mi
 .block-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head rep" "next next"; gap: .1rem .6rem; align-items: center; padding: .35rem .7rem; border-radius: .45rem; background: #1b2631; border: 2px solid #ffffff33; }
 .block-head { grid-area: head; display: flex; align-items: baseline; gap: .5rem; min-width: 0; }
 .block-kicker { flex: none; font-size: clamp(.75rem, 1.1vw + .8vh, 1rem); font-weight: 800; color: var(--accent); white-space: nowrap; }
-.block-name { min-width: 0; font-size: clamp(1.2rem, 2.4vw + 1.6vh, 2.1rem); font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.block-name { min-width: 0; font-size: clamp(1.2rem, 2.4vw + 1.6vh, 2.1rem); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .block-rep { grid-area: rep; display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; }
 .block-rep span { font-size: clamp(.75rem, 1.1vw + .8vh, 1rem); font-weight: 700; opacity: .8; }
 .block-rep strong { font-size: clamp(1.4rem, 2vw + 2.4vh, 2.5rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
 .block-next { grid-area: next; margin: 0; font-size: clamp(.85rem, 1.1vw + 1.1vh, 1.2rem); font-weight: 800; color: #ffffffdd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 600px) { .block-next { white-space: normal; } }   /* 좁은 세로 화면에서는 다음 블록 미리보기를 줄바꿈해 다 보이게 */
-.countdown { font-size: min(19vw, 30vh); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
+/* 12-24 apple-design #15: 큰 타이머 숫자는 자간 -0.03em · 행간 0.95 · 고정폭 숫자(tabular-nums)로 숫자가 바뀌어도 폭이 흔들리지 않는다 */
+.countdown { font-size: min(19vw, 30vh); font-weight: 800; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; letter-spacing: -.03em; line-height: .95; }
 @supports (font-size: 1cqh) { .countdown { font-size: min(36cqw, 62cqh); } }
 .next-band { margin: 0; padding: .45rem .8rem; border-radius: .4rem; font-weight: 800; font-size: clamp(1rem, 4.5vw, 1.6rem); text-align: center; font-variant-numeric: tabular-nums; border: 2px solid #ffffff55; }
 progress { width: 100%; height: 1rem; accent-color: var(--accent); }
@@ -60,6 +63,9 @@ button { flex: 1; min-width: 0; min-height: 56px; padding: .6rem .3rem; font: in
 button.primary { min-height: 72px; font-size: clamp(1.3rem, 6vw, 2rem); background: var(--accent); color: var(--ink); border: none; }
 button:disabled { opacity: .5; cursor: default; }
 button:focus-visible { outline: 4px solid var(--accent); outline-offset: 4px; }
+/* 12-24 apple-design #1: 누르는 순간(pointerdown · :active) 바로 반응 — 0.97 축소, 90ms ease-out. 탭 300ms 지연은 touch-action: manipulation으로 없앤다 */
+button, .edit-link, nav a { touch-action: manipulation; transition: transform 90ms ease-out; transform-origin: center; -webkit-tap-highlight-color: transparent; }
+button:not(:disabled):active, .edit-link:active, nav a:active { transform: scale(.97); }
 
 /* iPad / landscape: one compact top row, the card fills the rest, everything centred */
 @media (orientation: landscape) and (min-width: 700px) {
@@ -107,7 +113,7 @@ form label { display: block; margin-block: .6rem; font-weight: 700; }
 .block-row { padding: .6rem; border-radius: .5rem; background: #1b2631; border: 1px solid #ffffff22; }
 .block-row-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; }
 .block-row-title { font-weight: 800; font-size: 1.05rem; }
-.block-row-tools { display: flex; gap: .4rem; }
+.block-row-tools { display: flex; gap: .5rem; }   /* 12-24 apple-design #10: 삭제·이동 버튼 사이 여유 */
 .block-row-tools button.step { flex: none; min-height: 48px; min-width: 48px; padding: 0 .7rem; font-size: 1.15rem; }
 .block-row-tools button.step[data-act="remove"] { background: #7a2233; color: #fff; border: none; }
 /* 4칸 고정(넓은 화면) → 2칸 → 1칸: 시간 칸(00:10)이 잘리지 않게 */
@@ -117,7 +123,7 @@ form label { display: block; margin-block: .6rem; font-weight: 700; }
 .bfield { display: flex; flex-direction: column; gap: .25rem; font-weight: 700; font-size: .85rem; min-width: 0; }
 .bfield-name { grid-column: 1 / -1; }
 .bfield input { min-height: 48px; }
-.stepper { display: flex; gap: .3rem; align-items: stretch; min-width: 0; }
+.stepper { display: flex; gap: .4rem; align-items: stretch; min-width: 0; }   /* 12-24 apple-design #10: −/+ 버튼 사이 여유 */
 .stepper input { flex: 1 1 0; width: 0; min-width: 0; padding: .25rem .2rem; text-align: center; font-size: max(16px, 1.15rem); font-weight: 800; font-variant-numeric: tabular-nums; }
 .stepper button.step { flex: none; width: 48px; min-height: 48px; padding: 0; font-size: 1.4rem; }
 .list-heading { margin: 1rem 0 .2rem; font-size: 1.05rem; color: var(--accent); }
@@ -160,16 +166,46 @@ section[data-panel="presets"], section[data-panel="settings"], section[data-pane
   .block-rep strong { font-size: clamp(1.25rem, 1.2vw + 2.2vh, 2rem); }
   .block-next { font-size: clamp(.8rem, .9vw + 1.1vh, 1.05rem); }
   .phase { min-height: 0; }
-  .topbar select, .fs-button { min-height: clamp(36px, 6dvh, 44px); }
+  .topbar select, .fs-button { min-height: 44px; }   /* 12-24 apple-design #10: 낮은 가로 화면에서도 44px 아래로 내리지 않는다 */
   .edit-link { padding: clamp(.3rem, 1.2dvh, .55rem) .9rem; }
   .stats strong { font-size: clamp(1rem, 3.6dvh, 1.4rem); }
   .next-band { font-size: clamp(.9rem, 3.4dvh, 1.6rem); padding: clamp(.15rem, .9dvh, .45rem) .8rem; }
   progress { height: clamp(.5rem, 1.6dvh, 1rem); }
   .controls { margin-block: clamp(0rem, .4dvh, .25rem); }
-  button { min-height: clamp(40px, 7.5dvh, 56px); }
+  button { min-height: clamp(44px, 7.5dvh, 56px); }
   button.primary { min-height: clamp(48px, 10dvh, 72px); font-size: clamp(1.1rem, 4.5dvh, 2rem); }
   .reset-row { margin-top: clamp(.3rem, 1.6dvh, 1rem); }
-  .reset-row button { min-height: clamp(36px, 6.5dvh, 48px); }
+  .reset-row button { min-height: clamp(44px, 6.5dvh, 48px); }
   nav { padding-top: clamp(.15rem, .8dvh, .4rem); }
-  nav a { min-height: clamp(32px, 5.5dvh, 40px); padding: clamp(.2rem, 1dvh, .45rem) .15rem; }
+  nav a { min-height: 44px; padding: clamp(.2rem, 1dvh, .45rem) .15rem; }   /* 12-24 apple-design #10: 아래 메뉴도 44px 유지 */
+}
+
+/* 12-24 apple-design #14: 접근성 3종(모션 줄이기 · 투명도 줄이기 · 고대비) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  button, .edit-link, nav a { transition: none; }
+  button:not(:disabled):active, .edit-link:active, nav a:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  /* 반투명 테두리·흐린 글자를 불투명한 값으로: 뒤가 비쳐 보이지 않게 */
+  .block-bar, .block-row, .row { background: #1b2631; }
+  .block-bar, .block-row, .next-band, .row { border-color: #93a6b8; }
+  .preset-list li { border-top-color: #93a6b8; }
+  .block-next { color: #fff; }
+  header h1, .note, .block-rep span, .row-label small { opacity: 1; }
+  * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+@media (prefers-contrast: more) {
+  /* 고대비: 흐린 글자·가는 테두리를 진하게 */
+  header h1, .note, .block-rep span, .row-label small { opacity: 1; }
+  .block-kicker, .list-heading, .note a { color: #8fd8ff; }
+  .block-next { color: #fff; }
+  .block-bar, .block-row, .next-band, .row, .preset-list li { border-color: #fff; }
+  .preset-list li { border-top-width: 2px; }
+  nav a { border-width: 3px; }
+  nav a[aria-current] { outline-width: 4px; }
+  button { border: 2px solid #fff; }
+  button.primary { border: 3px solid #fff; }
+  .edit-link { border: 2px solid #fff; }
+  .fs-button { border-color: #fff; }
 }
